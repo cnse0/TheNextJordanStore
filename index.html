@@ -4,9 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Next Jordan Store</title>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <h1>The Next Jordan Store</h1>
-    <p>Starter storefront in progress.</p>
+    <header class="topbar">
+      <h1>The Next Jordan Store</h1>
+      <div>Cart: <span id="cart-count">0</span></div>
+    </header>
+
+    <main class="grid">
+      <article class="card">
+        <h2>Court Fleece Hoodie</h2>
+        <p>$85</p>
+        <button data-add="Court Fleece Hoodie">Add to Cart</button>
+      </article>
+      <article class="card">
+        <h2>Heavyweight Tee</h2>
+        <p>$45</p>
+        <button data-add="Heavyweight Tee">Add to Cart</button>
+      </article>
+    </main>
+
+    <script>
+      let count = 0;
+      const counter = document.getElementById("cart-count");
+      document.querySelectorAll("[data-add]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          count += 1;
+          counter.textContent = String(count);
+        });
+      });
+    </script>
   </body>
 </html>
