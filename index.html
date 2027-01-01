@@ -1,39 +1,41 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Next Jordan Store</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="topbar">
-      <h1>The Next Jordan Store</h1>
-      <div>Cart: <span id="cart-count">0</span></div>
-    </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Next Jordan Store</title>
+<meta name="claude:search" content="A demo online clothing store with ten streetwear products. Visitors can search, filter, sort, pick sizes, add items to a cart and try a checkout. Galaxy space styling with hover effects.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header><div class="logo"><b></b>The Next Jordan</div><button class="btn" id="open">Cart (<span id="count">0</span>)</button></header>
+<section class="hero"><div><h1>Play out of this world</h1><p>Galaxy-ready streetwear for warmups, pickup games and late walks home.</p><a href="#shop">Shop the drop</a></div><div class="stack" id="stack" aria-hidden="true"></div></section>
+<main id="shop">
+<h2>The orbit collection</h2><p class="lead">Ten everyday pieces that mix and match. Pick your size, add to cart and build your fit from cap to socks.</p>
+<div class="tools">
+<input id="search" type="search" placeholder="Search products" aria-label="Search products">
+<select id="sort" aria-label="Sort"><option value="">Featured</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select>
+<div id="cats"></div>
+</div>
+<div class="grid" id="grid"></div>
+</main>
+<section class="about"><div><h3>Our mission</h3><p>Clothes for people still chasing their best game, on the court or off it.</p></div><div><h3>Easy fits</h3><p>Relaxed cuts in sizes S to XL, made to layer and move in.</p></div><div><h3>Mix and match</h3><p>Tops, bottoms and accessories picked to work together.</p></div></section>
+<footer>The Next Jordan Store. Demo shop, no real payments.</footer>
 
-    <main class="grid">
-      <article class="card">
-        <h2>Court Fleece Hoodie</h2>
-        <p>$85</p>
-        <button data-add="Court Fleece Hoodie">Add to Cart</button>
-      </article>
-      <article class="card">
-        <h2>Heavyweight Tee</h2>
-        <p>$45</p>
-        <button data-add="Heavyweight Tee">Add to Cart</button>
-      </article>
-    </main>
+<dialog id="cart" aria-label="Your cart">
+<div class="top"><h2>Your cart</h2><button class="x" id="close" aria-label="Close cart">✕</button></div>
+<div id="items"></div>
+<div class="total"><span>Subtotal</span><span id="total"></span></div>
+<form id="checkout">
+<input required placeholder="Full name" aria-label="Full name">
+<input required placeholder="Delivery address" aria-label="Delivery address">
+<button class="btn">Place demo order</button>
+</form>
+<p id="msg" role="status"></p>
+</dialog>
 
-    <script>
-      let count = 0;
-      const counter = document.getElementById("cart-count");
-      document.querySelectorAll("[data-add]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          count += 1;
-          counter.textContent = String(count);
-        });
-      });
-    </script>
-  </body>
+<script src="script.js"></script>
+</body>
 </html>
